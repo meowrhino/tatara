@@ -80,9 +80,8 @@ export function scrollAgendaToToday(view) {
   window.addEventListener('touchmove', stop, opts);
   window.addEventListener('keydown', onKey);
 
-  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   let started = false;
-  const settle = () => { if (autoScroll && started) scrollToToday(view, behavior); };
+  const settle = () => { if (autoScroll && started) scrollToToday(view, 'smooth'); };
 
   const tgt = view.querySelector('[data-today-target="1"]');
   const before = tgt ? [...view.querySelectorAll('img')].filter((img) =>

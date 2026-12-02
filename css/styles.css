@@ -496,7 +496,3 @@ a:not(.bar__brand):hover, a:not(.bar__brand):focus-visible,
   .menu__list { margin: 0; }
   .menu__list a { padding: 0; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .menu, #view, .menu__list a { transition: none; }
-}

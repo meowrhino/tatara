@@ -54,14 +54,13 @@ export function syncActive() {
 // Duración del fundido entre vistas. Fuente única: la custom property --fade del
 // CSS (así JS y la transición CSS nunca se desincronizan).
 const fadeMs = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fade')) || 180;
-const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export async function renderRoute() {
   const id = currentId();
   const section = SITE.sections.find((s) => s.id === id);
   const view = $('#view');
-  const animate = !!view.dataset.section && !reducedMotion();
+  const animate = !!view.dataset.section;
   if (!$('#modal').hidden) closeModal();   // una ficha abierta no sobrevive al cambio de sección (p. ej. con «atrás»)
 
   if (animate) {
