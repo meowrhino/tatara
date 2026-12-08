@@ -36,7 +36,7 @@ ini_set('display_errors', '0');
 
 /** Da de alta en la tabla, a 0, los productos comprables. Idempotente.
  *  El JSON no lleva stock: un producto nuevo sale agotado hasta que se le
- *  ponen unidades en el panel (admin/stock.html). Ver GUIA.md, punto 6. */
+ *  ponen unidades en el panel (admin/, pestaña Stock). Ver GUIA.md, punto 6. */
 function ensure_stock(): void
 {
     $comprables = array_values(array_filter(productos(), 'comprable'));

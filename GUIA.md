@@ -9,8 +9,9 @@ GitHub i es publiquen sols.
 > dates, els preus i cada exposició amb les seves fotos) i `assets/` (les fotos
 > de l'agenda, la recerca i la botiga). La resta és el codi: millor no tocar-lo.
 >
-> L'única cosa que **no** es fa a GitHub són les **unitats de la botiga** i les
-> comandes: van al panell `tatara.cat/admin/` (punt 6).
+> L'única cosa que **no** es fa a GitHub són les **unitats de la botiga**, les
+> comandes, els missatges i les altes a la newsletter: tot és al panell
+> `tatara.cat/admin/` (punt 6).
 
 Quan guardeu un canvi, la web s'actualitza sola en **2 o 3 minuts**. Si us
 equivoqueu en alguna cosa, la web **no es trenca**: es queda com estava fins que
@@ -255,11 +256,31 @@ Google **es fan sols** en publicar: no cal fer res.
 
 ---
 
-## 6. Stock i comandes: el panell
+## 6. El panell: comandes, stock, missatges i newsletter
+
+Tot és a **`tatara.cat/admin/`**, en una sola pàgina amb quatre pestanyes. La
+primera vegada en cada ordinador o mòbil demana la contrasenya del panell;
+després ja no (es pot canviar a baix a l'esquerra, a **contrasenya**).
+
+Al costat de cada pestanya hi ha un numeret. **De color** (`+2`) vol dir que hi
+ha coses noves des de l'última vegada que la vau mirar en aquest navegador, i
+a dins surten marcades amb **nou**. En gris, el total (a Comandes, les que
+encara estan *pendiente*).
+
+- **Comandes**: el que s'ha venut, amb el correu, les peces i l'adreça
+  d'enviament. L'estat (*pendiente*, *enviado*, *entregado*, *cancelado*) es
+  guarda sol en triar-lo.
+- **Stock**: quantes unitats queden de cada peça (a sota, com funciona).
+- **Missatges**: els del formulari de contacte. Cliqueu el correu per contestar.
+- **Newsletter**: qui s'hi ha apuntat. El botó **copiar els correus** els copia
+  tots separats per comes, per enganxar-los al camp **CCO** d'un correu (mai a
+  *Per a*: tothom veuria els correus de tothom). **Descarregar CSV** baixa la
+  llista per pujar-la a un programa de newsletters (Mailchimp, Brevo…).
+
+### L'stock
 
 **La regla**: al JSON hi va **què** es ven (títol, preu, fotos). **Quantes
-unitats** n'hi ha es posa al panell, a **`tatara.cat/admin/`** (amb la
-contrasenya del panell) → **`stock.html`**.
+unitats** n'hi ha es posa a la pestanya **Stock** del panell.
 
 1. **Un producte nou**: l'afegiu a `data/botiga.json` (punt 4) i es publica.
    Surt a la web com a **exhaurit** fins que hi poseu unitats.
@@ -280,9 +301,6 @@ contrasenya del panell) → **`stock.html`**.
 16/10/2026 11:03    -1   venda     ord_1792…
 18/10/2026 09:40    -1   sortida   un de trencat
 ```
-
-L'altra pàgina del panell, **`tickets.html`**, té les comandes, els missatges i
-les altes a la newsletter.
 
 Les unitats no són a GitHub perquè les ha de poder canviar el servidor tot sol
 (quan algú paga), i el servidor no pot escriure a GitHub.
@@ -327,7 +345,7 @@ traduir): la web es publica igual.
 | Passa això | És això |
 |---|---|
 | Un **buit gris** on hauria d'anar una foto | El nom del fitxer no coincideix. Compte amb accents i majúscules |
-| Un producte surt però diu **exhaurit** | Falten unitats a `admin/stock.html` |
+| Un producte surt però diu **exhaurit** | Falten unitats al panell, pestanya **Stock** |
 | Un producte surt però diu **pròximament** | Li falta el `price` |
 
 Si no veieu què és, escriviu-nos amb el missatge en vermell i ho mirem.

@@ -111,7 +111,7 @@ a { color: inherit; text-underline-offset: 0.18em; }
 
 /* ---------- controls ---------- */
 
-input, select, button {
+input, select, button, textarea {
   font: inherit;
   color: inherit;
   border: 1px solid var(--ink);
@@ -139,22 +139,58 @@ label { display: inline-flex; gap: 0.5rem; align-items: center; }
   padding: 0.7rem 1.2rem;
   background: var(--bg);
   box-shadow: 0 -0.6rem 0.6rem var(--bg);
+  /* En un mòbil la nota i el botó no hi caben de costat: la nota baixa a una
+     línia pròpia en comptes d'empènyer la pàgina cap a la dreta. */
+  flex-wrap: wrap;
 }
+.accions label { flex: 1 1 14rem; }
+.accions input[type="text"] { flex: 1; min-width: 0; }
 
-/* ---------- portada: les dues targetes ---------- */
+/* ---------- pestanyes ---------- */
 
-.cartes { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); margin-top: 1.6rem; }
-.carta {
-  display: block;
-  padding: 1.4rem 1.2rem;
+/* Les quatre seccions del panell. Cada una és el #hash de l'adreça. */
+.pestanyes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.4rem 0 1.4rem;
+}
+.pestanyes a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.8rem;
   text-decoration: none;
-  min-height: 8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  border: 1px solid var(--ink);
 }
-.carta--stock { background: var(--menta); }
-.carta--pedidos { background: var(--blau); }
-.carta__titol { display: block; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.8rem; }
-.carta__desc { display: block; margin-top: 0.5rem; font-size: 0.82rem; line-height: 1.5; }
-.carta:hover .carta__titol { text-decoration: underline; text-underline-offset: 0.18em; }
+.pestanyes a:hover { background: var(--grey-soft); }
+.pestanyes a[aria-current="page"] { background: var(--ink); color: var(--bg); }
+
+/* El numeret: en gris el total (o les comandes pendents); de color, les novetats. */
+.compte { font-size: 0.7rem; color: var(--ink-mid); letter-spacing: 0; }
+.compte:empty { display: none; }
+[aria-current="page"] .compte { color: var(--ink-soft); }
+.compte--nou,
+[aria-current="page"] .compte--nou { background: var(--rosa); color: var(--ink); padding: 0 0.35rem; }
+
+/* La capçalera de cada pestanya ja és la pestanya: aquí, el títol de secció
+   fa d'ancla per a qui llegeix amb lector de pantalla. */
+.vista > h2:first-child { margin-top: 0; }
+
+.acces { margin-bottom: 1.6rem; }
+.acces h2 { margin-top: 0.4rem; }
+
+/* Fora de la vista, però el llegeixen els lectors de pantalla. */
+.sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 
 /* ---------- taules ---------- */
 
@@ -190,6 +226,7 @@ td.num { text-align: right; white-space: nowrap; }
   white-space: nowrap;
 }
 .tag--avis { background: var(--rosa); color: var(--ink); }
+.tag--nou { background: var(--mostassa); color: var(--ink); }
 
 /* ---------- avisos ---------- */
 
@@ -207,9 +244,8 @@ td.num { text-align: right; white-space: nowrap; }
   body { padding-left: 0.9rem; padding-right: 0.9rem; }
   .bar { padding: 0 0.9rem; }
   .accions { margin-left: -0.9rem; margin-right: -0.9rem; padding-left: 0.9rem; padding-right: 0.9rem; }
-  /* En un móvil no caben las dos esquinas y la marca en la misma línea. Se queda
-     el "← panell", que es la navegación; el enlace de la derecha está duplicado
-     dentro de la página. */
+  /* En un móvil no caben las dos esquinas y la marca en la misma línea: se
+     queda la de la izquierda y se esconde el "↗ web". */
   .bar__side { min-width: 0; font-size: 0.72rem; }
   .bar__side--right { display: none; }
   .word { width: 62vw; margin-left: auto; }
@@ -223,3 +259,17 @@ td.num { text-align: right; white-space: nowrap; }
 tr.hist > td { background: rgba(0, 0, 0, 0.02); }
 .registre { font-size: 0.8rem; }
 .registre td { padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--grey-soft); }
+
+/* ---------- missatges ---------- */
+
+.missatges { list-style: none; margin: 0; padding: 0; }
+.missatge { padding: 1rem 0; border-bottom: 1px solid var(--grey-soft); }
+.missatge:first-child { border-top: 1px solid var(--ink); }
+.missatge__cap { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; align-items: baseline; margin: 0 0 0.5rem; font-size: 0.82rem; }
+/* El text tal com el van escriure, amb els seus salts de línia. */
+.missatge__text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ---------- newsletter ---------- */
+
+.eines { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; }
+#nl-llista { width: 100%; margin-bottom: 1rem; font-size: 0.8rem; }

@@ -27,7 +27,7 @@ trabajo manual y con corte de servicio. Cuanto antes, más barato.
 | Quiero… | Se hace… | ¿Cambia tatara.cat? |
 |---|---|---|
 | Cambiar un texto, una fecha, una foto, un precio | editar el JSON con VS Code y *Sync* ([GUIA.md](GUIA.md)) | **sí, solo**, en 2-3 minutos, ya revisado |
-| Cambiar las unidades de stock | `/admin/stock.html` | sí, al momento |
+| Cambiar las unidades de stock | `/admin/` → Stock | sí, al momento |
 | Cambiar el diseño o el código | commit y `git push` a `main` | **sí, solo**, en un minuto (GitHub Actions) |
 | Publicar a mano | `npm run build` y subir `dist/` por SFTP ([DESARROLLO.md](DESARROLLO.md#publicar-en-pangea)) | sí |
 
@@ -75,7 +75,7 @@ Se entregan por gestor de contraseñas, nunca por WhatsApp ni por correo.
 
 1. **SFTP** — servidor `web-12.pangea.org`, puerto 22, usuario `tatara-web`. Para
    subir contenido. La da Pangea.
-2. **Token de admin** — abre `/admin/stock.html` y `/admin/tickets.html`.
+2. **Token de admin** — abre el panel `/admin/` (pedidos, stock, mensajes y newsletter).
 3. **phpMyAdmin** — mismo usuario, contraseña propia de Pangea. No hace falta
    para el día a día (y en octubre de 2026 el de Pangea no funcionaba).
 
@@ -93,8 +93,8 @@ openssl rand -hex 32
 | Tarea | Quién | Cómo |
 |---|---|---|
 | Textos, fechas, fotos, precios | TAT ARA | editar el JSON con VS Code |
-| Unidades de stock | TAT ARA | `/admin/stock.html` |
-| Ver pedidos, mensajes y altas | TAT ARA | `/admin/tickets.html` |
+| Unidades de stock | TAT ARA | `/admin/` → Stock |
+| Ver pedidos, mensajes y altas | TAT ARA | `/admin/` → Comandes, Missatges, Newsletter |
 | Diseño, secciones nuevas, código | desarrollo | push a su copia en GitHub (publica sola) |
 | Restaurar una copia de seguridad | Pangea | `suport@pangea.org`, L–V de 9 a 14 |
 
@@ -147,7 +147,7 @@ decide después del traspaso.
 ### 4. Botiga y Stripe — cuando se quiera cobrar de verdad
 
 - [x] **Stock.** Nace a 0, y sin unidades nada se puede comprar: contar
-      ejemplares en `/admin/stock.html`.
+      ejemplares en `/admin/` → Stock.
 - [ ] **Envíos.** `data/envios.json` está vacío (`[]`) = solo recogida en la
       galería. Si van a enviar, rellenar las zonas
       (`{zona, nombre, precio|tramos, paises?, recogida?}`).
@@ -160,7 +160,7 @@ decide después del traspaso.
       el pedido no se registra**.
 - [ ] En el panel de Stripe: Bizum, recibos por correo y cupones si se quieren.
 - [ ] Compra de prueba en modo test (`4242 4242 4242 4242`) → que el pedido salga
-      en `/admin/tickets.html` → solo entonces, claves *live*.
+      en `/admin/` → Comandes → solo entonces, claves *live*.
 - [ ] **Página legal** (aviso legal, privacidad, desistimiento). No existe, y con
       cobro real es obligatoria.
 

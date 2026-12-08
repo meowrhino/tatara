@@ -164,8 +164,10 @@ export function renderNewsletter(view) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: input.value.trim() }),
       });
+      // Només un 400 vol dir correu mal escrit. Qualsevol altra cosa és del
+      // servidor: dir "correu no vàlid" faria pensar que la culpa és de qui escriu.
       if (res.ok) { feedback.textContent = ui('newsletterOk'); form.reset(); }
-      else { feedback.textContent = ui('newsletterBad'); }
+      else { feedback.textContent = ui(res.status === 400 ? 'newsletterBad' : 'genericError'); }
     } catch {
       feedback.textContent = ui('genericError');
     } finally {

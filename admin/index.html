@@ -10,62 +10,138 @@
   <body>
     <header class="bar bar--top">
       <span class="bar__side">admin</span>
-      <a class="word" href="index.html" aria-label="TAT ARA"><span>T</span><span>A</span><span>T</span></a>
+      <a class="word" href="./" aria-label="TAT ARA"><span>T</span><span>A</span><span>T</span></a>
       <span class="bar__side bar__side--right"><a href="../">↗ web</a></span>
     </header>
 
     <main>
-      <h1>Panell</h1>
-      <p class="soft">Des d'aquí es porta el dia a dia de la botiga: quantes unitats
-        queden de cada peça i què passa amb cada comanda.</p>
+      <h1 class="sr">Panell de TAT ARA</h1>
 
-      <h2>Contrasenya</h2>
-      <p class="soft">És l'<code>ADMIN_TOKEN</code>. En guardar-la es comprova:
-        si no és correcta, ho diu i no es guarda. Es queda en aquest navegador,
-        així que només cal escriure-la un cop per dispositiu.</p>
-      <p id="acces">
-        <label>token
-          <input id="token" type="password" placeholder="ADMIN_TOKEN" autocomplete="off" />
-        </label>
-        <button id="token-ok" type="button">guardar</button>
-        <span id="token-fb" class="feedback"></span>
-      </p>
+      <!-- Només es veu quan cal: la primera vegada en un dispositiu, o si la
+           contrasenya guardada ha deixat de ser bona. -->
+      <section id="acces" class="acces" hidden>
+        <h2>Contrasenya</h2>
+        <p class="soft">És l'<code>ADMIN_TOKEN</code>. En guardar-la es comprova:
+          si no és correcta, ho diu i no es guarda. Es queda en aquest navegador,
+          així que només cal escriure-la un cop per dispositiu.</p>
+        <p>
+          <label>contrasenya
+            <input id="token" type="password" placeholder="ADMIN_TOKEN" autocomplete="off" />
+          </label>
+          <button id="token-ok" type="button">entrar</button>
+          <span id="token-fb" class="feedback"></span>
+        </p>
+      </section>
 
-      <h2>Què vols fer</h2>
-      <div class="cartes">
-        <a class="carta carta--stock" href="stock.html">
-          <span class="carta__titol">Stock</span>
-          <span class="carta__desc">Comptar quantes unitats queden de cada peça.
-            Sense unitats, res es pot comprar.</span>
-        </a>
-        <a class="carta carta--pedidos" href="tickets.html">
-          <span class="carta__titol">Comandes</span>
-          <span class="carta__desc">Veure què s'ha venut i marcar-ho com a
-            enviat o entregat.</span>
-        </a>
-      </div>
+      <nav class="pestanyes" id="pestanyes" aria-label="seccions del panell" hidden>
+        <a href="#comandes" data-pestanya="comandes">Comandes <span class="compte" data-compte="comandes" title="pendents d'enviar"></span></a>
+        <a href="#stock" data-pestanya="stock">Stock</a>
+        <a href="#missatges" data-pestanya="missatges">Missatges <span class="compte" data-compte="missatges"></span></a>
+        <a href="#newsletter" data-pestanya="newsletter">Newsletter <span class="compte" data-compte="newsletter"></span></a>
+      </nav>
 
-      <h2>El que NO es toca aquí</h2>
-      <p class="nota">Els títols, els preus, les fotos i els textos de la botiga
-        viuen a <code>data/botiga.json</code>: s'editen al fitxer i es publiquen amb
-        un <em>push</em>. Aquí només hi ha el que canvia sol amb cada venda.<br><br>
-        Per què separat: l'stock ha de baixar tot sol quan algú compra. Si visqués
-        al fitxer, cada compra demanaria publicar la web una altra vegada.</p>
+      <!-- ─── Comandes ─── -->
+      <section class="vista" id="comandes" hidden>
+        <h2>Comandes</h2>
+        <p class="soft">Les cent últimes. L'estat es guarda sol en triar-lo.</p>
+        <div class="taula-scroll">
+          <table hidden>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Correu</th>
+                <th class="num">Total</th>
+                <th>Peces</th>
+                <th>Enviament</th>
+                <th>Estat</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="estat">carregant…</p>
+      </section>
+
+      <!-- ─── Stock ─── -->
+      <section class="vista" id="stock" hidden>
+        <h2>Stock</h2>
+        <p class="soft">Quantes unitats queden de cada peça. Una peça amb 0 surt a la
+          web com a <em>exhaurit</em>: es veu, però no es pot comprar. Les vendes
+          les resta la web sola.</p>
+        <div class="taula-scroll">
+          <table hidden>
+            <thead>
+              <tr>
+                <th></th>
+                <th>Peça</th>
+                <th class="num">Preu</th>
+                <th class="num">Queden</th>
+                <th class="num">Venudes</th>
+                <th class="num">Afegir</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="estat">carregant…</p>
+
+        <div class="accions" id="stock-accions" hidden>
+          <label>Nota <input id="stock-nota" type="text" placeholder="p. ex. arriben de la impremta" size="28"></label>
+          <button id="stock-guardar" type="button">Guardar</button>
+          <span id="stock-fb" class="feedback"></span>
+        </div>
+
+        <p class="nota"><b>Afegir</b>: quantes n'arriben (<code>20</code>). Per treure'n,
+          en negatiu (<code>-1</code>, per exemple si se n'ha trencat una). Cada canvi
+          queda apuntat, amb la data i la nota: cliqueu el nom d'una peça per veure'n
+          el registre.</p>
+        <p class="nota">El títol, el preu i la foto surten de <code>data/botiga.json</code>
+          i no es canvien des d'aquí. Una peça sense preu no és comprable encara que
+          tingui unitats. Una peça nova surt amb 0 fins que n'hi afegiu.</p>
+      </section>
+
+      <!-- ─── Missatges ─── -->
+      <section class="vista" id="missatges" hidden>
+        <h2>Missatges</h2>
+        <p class="soft">Els del formulari de contacte de la web, els més nous primer.
+          Cliqueu el correu per contestar.</p>
+        <ol class="missatges" hidden></ol>
+        <p class="estat">carregant…</p>
+      </section>
+
+      <!-- ─── Newsletter ─── -->
+      <section class="vista" id="newsletter" hidden>
+        <h2>Newsletter</h2>
+        <p class="soft">Qui s'ha apuntat des de la web. Aquí només es recullen els
+          correus: per enviar-los alguna cosa, copieu-los (van separats per comes,
+          a punt per enganxar al camp CCO d'un correu) o descarregueu-los per pujar-los
+          a un programa de newsletters.</p>
+        <p class="eines" hidden>
+          <button id="nl-copiar" type="button">copiar tots els correus</button>
+          <button id="nl-csv" type="button">descarregar CSV</button>
+          <span id="nl-fb" class="feedback"></span>
+        </p>
+        <div class="taula-scroll">
+          <table hidden>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Correu</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="estat">carregant…</p>
+      </section>
     </main>
 
     <footer class="bar bar--bottom">
-      <span class="bar__side"></span>
+      <span class="bar__side"><button id="canvia-token" class="enllac" type="button" hidden>contrasenya</button></span>
       <span class="word" role="img" aria-label="ARA"><span>A</span><span>R</span><span>A</span></span>
       <span class="bar__side bar__side--right"></span>
     </footer>
 
-    <script src="token.js"></script>
-    <script>
-      campToken();
-      // Si ja n'hi ha una de guardada, diu de seguida si encara serveix.
-      if (token) provaToken(token)
-        .then((bo) => avisToken(bo ? "la guardada és correcta ✓" : "la guardada no és correcta", bo))
-        .catch(() => {});
-    </script>
+    <script src="admin.js"></script>
   </body>
 </html>

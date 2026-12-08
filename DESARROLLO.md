@@ -28,7 +28,7 @@ data/*.json           TODO el contenido. Cada fichero se llama como su sección
                         con slug, image[] y pdf por ruta; desde el 2026-10-20)
 assets/img/           fotos .webp: agenda/ · exposicions/ · recerca/ · edicions/ · nosaltres/
 assets/pdf/           los fulls de sala
-admin/                panel interno: stock y pedidos
+admin/                panel interno, una página con pestañas: pedidos, stock, mensajes, newsletter
 api/                  el backend PHP (ver "La API")
   config.php            credenciales. NO está en git: vive solo en el servidor
 schema/               qué campos lleva cada JSON (site, agenda, botiga, envios, exposicions,
