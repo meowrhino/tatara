@@ -43,7 +43,6 @@
       <!-- ─── Comandes ─── -->
       <section class="vista" id="comandes" hidden>
         <h2>Comandes</h2>
-        <p class="soft">Les cent últimes. L'estat es guarda sol en triar-lo.</p>
         <div class="taula-scroll">
           <table hidden>
             <thead>
@@ -65,9 +64,6 @@
       <!-- ─── Stock ─── -->
       <section class="vista" id="stock" hidden>
         <h2>Stock</h2>
-        <p class="soft">Quantes unitats queden de cada peça. Una peça amb 0 surt a la
-          web com a <em>exhaurit</em>: es veu, però no es pot comprar. Les vendes
-          les resta la web sola.</p>
         <div class="taula-scroll">
           <table hidden>
             <thead>
@@ -90,21 +86,11 @@
           <button id="stock-guardar" type="button">Guardar</button>
           <span id="stock-fb" class="feedback"></span>
         </div>
-
-        <p class="nota"><b>Afegir</b>: quantes n'arriben (<code>20</code>). Per treure'n,
-          en negatiu (<code>-1</code>, per exemple si se n'ha trencat una). Cada canvi
-          queda apuntat, amb la data i la nota: cliqueu el nom d'una peça per veure'n
-          el registre.</p>
-        <p class="nota">El títol, el preu i la foto surten de <code>data/botiga.json</code>
-          i no es canvien des d'aquí. Una peça sense preu no és comprable encara que
-          tingui unitats. Una peça nova surt amb 0 fins que n'hi afegiu.</p>
       </section>
 
       <!-- ─── Missatges ─── -->
       <section class="vista" id="missatges" hidden>
         <h2>Missatges</h2>
-        <p class="soft">Els del formulari de contacte de la web, els més nous primer.
-          Cliqueu el correu per contestar.</p>
         <ol class="missatges" hidden></ol>
         <p class="estat">carregant…</p>
       </section>
@@ -112,10 +98,6 @@
       <!-- ─── Newsletter ─── -->
       <section class="vista" id="newsletter" hidden>
         <h2>Newsletter</h2>
-        <p class="soft">Qui s'ha apuntat des de la web. Aquí només es recullen els
-          correus: per enviar-los alguna cosa, copieu-los (van separats per comes,
-          a punt per enganxar al camp CCO d'un correu) o descarregueu-los per pujar-los
-          a un programa de newsletters.</p>
         <p class="eines" hidden>
           <button id="nl-copiar" type="button">copiar tots els correus</button>
           <button id="nl-csv" type="button">descarregar CSV</button>

@@ -101,13 +101,6 @@ h2 {
 p { margin: 0 0 1rem; }
 a { color: inherit; text-underline-offset: 0.18em; }
 .soft { color: var(--ink-mid); }
-.nota {
-  background: var(--grey-soft);
-  padding: 0.8rem 1rem;
-  font-size: 0.82rem;
-  line-height: 1.6;
-}
-.nota code { background: rgba(0, 0, 0, 0.05); padding: 0.05em 0.3em; }
 
 /* ---------- controls ---------- */
 
